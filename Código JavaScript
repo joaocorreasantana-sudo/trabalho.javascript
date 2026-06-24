@@ -1,0 +1,92 @@
+const musicas = [
+    { id: 1, titulo: "Bohemian Rhapsody", reproducoes: 1500 },
+    { id: 2, titulo: "Imagine", reproducoes: 980 },
+    { id: 3, titulo: "Billie Jean", reproducoes: 2100 },
+    { id: 4, titulo: "Smells Like Teen Spirit", reproducoes: 1750 },
+    { id: 5, titulo: "Hotel California", reproducoes: 1200 }
+];
+
+function listarMusicas(lista) {
+    console.log("PLAYLIST");
+
+    lista.forEach(musica => {
+        console.log(
+            `ID: ${musica.id} | Título: ${musica.titulo} | Reproduções: ${musica.reproducoes}`
+        );
+    });
+}
+
+function ordenarPorReproducoes(lista) {
+    for (let i = 0; i < lista.length - 1; i++) {
+        let maiorIndice = i;
+
+        for (let j = i + 1; j < lista.length; j++) {
+            if (lista[j].reproducoes > lista[maiorIndice].reproducoes) {
+                maiorIndice = j;
+            }
+        }
+
+        let temp = lista[i];
+        lista[i] = lista[maiorIndice];
+        lista[maiorIndice] = temp;
+    }
+
+    return lista;
+}
+
+function ordenarPorId(lista) {
+    for (let i = 1; i < lista.length; i++) {
+        let atual = lista[i];
+        let j = i - 1;
+
+        while (j >= 0 && lista[j].id > atual.id) {
+            lista[j + 1] = lista[j];
+            j--;
+        }
+
+        lista[j + 1] = atual;
+    }
+
+    return lista;
+}
+
+function buscaBinaria(lista, idProcurado) {
+    let inicio = 0;
+    let fim = lista.length - 1;
+
+    while (inicio <= fim) {
+        let meio = Math.floor((inicio + fim) / 2);
+
+        if (lista[meio].id === idProcurado) {
+            return lista[meio];
+        }
+
+        if (lista[meio].id < idProcurado) {
+            inicio = meio + 1;
+        } else {
+            fim = meio - 1;
+        }
+    }
+
+    return null;
+}
+
+listarMusicas(musicas);
+
+console.log("\nMÚSICAS MAIS OUVIDAS");
+ordenarPorReproducoes(musicas);
+listarMusicas(musicas);
+
+const idBusca = 4;
+
+console.log(`\nBUSCA DA MÚSICA ID ${idBusca}`);
+
+ordenarPorId(musicas);
+const resultado = buscaBinaria(musicas, idBusca);
+
+if (resultado) {
+    console.log("Música encontrada:");
+    console.log(resultado);
+} else {
+    console.log("Música não encontrada.");
+}
